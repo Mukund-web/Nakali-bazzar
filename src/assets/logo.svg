@@ -1,0 +1,73 @@
+<svg width="100%" viewBox="0 0 680 320" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>Nakali Bazzar Royal Logo</title>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a0933;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2d1060;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f5c518" />
+      <stop offset="50%" style="stop-color:#ffd700" />
+      <stop offset="100%" style="stop-color:#e8a700" />
+    </linearGradient>
+    <linearGradient id="bagGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#9b59b6" />
+      <stop offset="100%" style="stop-color:#6c3483" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="goldglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+
+
+  <!-- Decorative corner ornaments -->
+  <text x="18" y="38" font-size="22" fill="#ffd700" opacity="0.35">✦</text>
+  <text x="638" y="38" font-size="22" fill="#ffd700" opacity="0.35">✦</text>
+  <text x="18" y="310" font-size="22" fill="#ffd700" opacity="0.35">✦</text>
+  <text x="638" y="310" font-size="22" fill="#ffd700" opacity="0.35">✦</text>
+
+  <!-- Top decorative gold line -->
+  <line x1="60" y1="42" x2="620" y2="42" stroke="url(#goldGrad)" stroke-width="1.5" opacity="0.4"/>
+  <!-- Bottom decorative gold line -->
+  <line x1="60" y1="278" x2="620" y2="278" stroke="url(#goldGrad)" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Shopping bag body -->
+  <rect x="68" y="118" width="112" height="108" rx="12" fill="url(#bagGrad)" filter="url(#glow)"/>
+  <!-- Bag handle -->
+  <path d="M88 118 Q88 86 110 80 Q124 75 136 80 Q158 86 158 118" fill="none" stroke="#ffd700" stroke-width="7" stroke-linecap="round" filter="url(#goldglow)"/>
+  <!-- Bag shine -->
+  <rect x="76" y="136" width="13" height="44" rx="5" fill="#c39bd3" opacity="0.5"/>
+  <!-- Rupee on bag -->
+  <text x="124" y="187" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#ffd700" filter="url(#goldglow)">₹</text>
+
+  <!-- Gold star burst -->
+  <g transform="translate(172, 102)" filter="url(#goldglow)">
+    <polygon points="0,-24 5.5,-9 21,-9 9,0 13,16 0,8 -13,16 -9,0 -21,-9 -5.5,-9" fill="#ffd700"/>
+    <text x="0" y="5.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" font-weight="800" fill="#2d1060">DEAL</text>
+  </g>
+
+  <!-- NAKALI text -->
+  <text x="205" y="168" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="900" letter-spacing="2" fill="url(#goldGrad)" filter="url(#goldglow)">NAKALI</text>
+
+  <!-- Ornamental divider -->
+  <text x="205" y="193" font-family="serif" font-size="14" fill="#ffd700" opacity="0.5" letter-spacing="8">✦ ─────────────────── ✦</text>
+
+  <!-- BAZZAR text -->
+  <text x="205" y="248" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="900" letter-spacing="8" fill="#e8d5ff">BAZZAR</text>
+
+  <!-- Royal purple tag -->
+  <rect x="208" y="260" width="160" height="28" rx="7" fill="#ffd700" opacity="0.15" stroke="#ffd700" stroke-width="1" stroke-opacity="0.5"/>
+  <text x="288" y="279" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="700" letter-spacing="3" fill="#ffd700">E-COMMERCE</text>
+
+  <!-- Crown above bag -->
+  <text x="124" y="114" text-anchor="middle" font-size="22" fill="#ffd700" filter="url(#goldglow)">👑</text>
+
+  <!-- Tagline -->
+  <text x="340" y="300" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#c39bd3" letter-spacing="1" opacity="0.8">असली दाम, नकली नाम — बेस्ट डील्स हमेशा!</text>
+</svg>
