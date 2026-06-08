@@ -3,25 +3,27 @@ import { AppContext } from '../contex/context'
 import CardGrid from '../cardgrid/cardgrid'
 
 const Cart = () => {
-
-  const { cart,  } = useContext(AppContext);
-
-  console.log(cart);
-  
+  const { cart } = useContext(AppContext)
 
   return (
-    <div className=' flex flex-col justify-center items-center p-3 min-h-screen bg-white'>
-      <h1 className='p-2.5 text-gray-400 text-2xl font-bold bg-indigo-900 rounded-2xl '>Your Cart</h1>
+    <div className='min-h-screen py-10'>
+      <div className='mx-auto max-w-6xl space-y-6'>
+        <div className='rounded-4xl border border-slate-800 bg-slate-900/90 p-6 shadow-2xl shadow-slate-950/30'>
+          <h1 className='text-3xl font-bold text-white'>Your Cart</h1>
+          <p className='mt-2 text-slate-400'>Review your selected items and continue to checkout.</p>
+        </div>
 
-     <div className='flex flex-wrap'>
-      {cart.map((product) => {
-        return (
-          <CardGrid
-            product={product}
-            key={product.id}
-          />
-        )
-      })}
+        {cart.length > 0 ? (
+          <div className='grid gap-4 md:grid-cols-2 xl:grid-cols-3'>
+            {cart.map((product) => (
+              <CardGrid product={product} key={product.id} />
+            ))}
+          </div>
+        ) : (
+          <div className='rounded-3xl border border-dashed border-slate-700 bg-slate-950/70 p-10 text-center text-slate-400'>
+            Your cart is empty. Add items from the product list to begin shopping.
+          </div>
+        )}
       </div>
     </div>
   )

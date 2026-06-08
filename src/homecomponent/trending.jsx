@@ -2,12 +2,16 @@ import React from 'react'
 import Trendingcard from './trendingcard'
 
 const Trending = () => {
-    
   return (
-    <div>
-      <h1 className='text-2xl font-bold m-10 text-pink-600 flex justify-center items-center '>Best Products</h1>
+    <section className='mx-auto mb-10 max-w-6xl rounded-4xl border border-slate-800 bg-slate-900/80 p-6 shadow-2xl shadow-slate-950/20'>
+      <div className='mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between'>
+        <div>
+          <h2 className='text-2xl font-bold text-white'>Best Products</h2>
+          <p className='mt-2 text-sm text-slate-400'>Shop the highest-rated items from our collection.</p>
+        </div>
+      </div>
       <Trendingcard />
-    </div>
+    </section>
   )
 }
 

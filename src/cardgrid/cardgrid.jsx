@@ -1,79 +1,62 @@
-import {useContext, useState} from 'react'
-import { AppContext } from '../contex/context';
-import { Link, useNavigate } from 'react-router-dom';
+import { useContext, useState } from 'react'
+import { AppContext } from '../contex/context'
+import { Link, useNavigate } from 'react-router-dom'
 
 const CardGrid = ({ product }) => {
-
-  const { cart, addtocart, removefromcart } = useContext(AppContext);
-  
+  const { cart, addtocart, removefromcart } = useContext(AppContext)
   const [Qty, setQty] = useState(1)
-  const [addQty, setaddQty] = useState(1)
 
-  const itemincart = cart.find(
-   (item) => item.id === product.id
-);
+  const itemincart = cart.find((item) => item.id === product.id)
+  const navigation = useNavigate()
 
-
-  const navigation = useNavigate();
-
-  const paymentpage = (e)=>{
-    e.preventDefault();
-    navigation(`/products/${product.id}/Payment`, {state:{product, Qty}})
+  const paymentpage = (e) => {
+    e.preventDefault()
+    navigation(`/products/${product.id}/Payment`, { state: { product, Qty } })
   }
 
   return (
-    <div className='flex flex-wrap justify-center items-center lg:flex  lg:justify-start lg:items-start '>
-      <div>
-        <div className=' h-110 w-70  rounded-2xl border-2 bg-indigo-900 border-indigo-400 overflow-hidden
- p-5 m-5 cursor-pointer hover:scale-105 transition ease-in-out '>
-        <Link key={product.id} to={`/products/${product.id}`} className=' flex flex-col gap-y-2'>
-            <img src={product.thumbnail} className='h-30 w-full flex justify-center items-center' />
-            <h3 className='mt-4 text-xl font-bold text-white '>{product.title}</h3>
-            <p className='text-xs font-semibold text-indigo-300' >{product.description}</p>
+    <div className='w-full p-3 sm:w-80 lg:w-80'>
+      <div className='flex h-full flex-col justify-between rounded-4xl border border-slate-800 bg-slate-900/90 p-5 shadow-2xl shadow-slate-950/20 transition duration-300 hover:-translate-y-1'>
+        <Link to={`/products/${product.id}`} className='space-y-4'>
+          <div className='relative overflow-hidden rounded-3xl bg-slate-800'>
+            <img src={product.thumbnail} alt={product.title} className='h-56 w-full object-cover transition duration-500 hover:scale-105' />
+            <span className='absolute left-3 top-3 rounded-full bg-amber-400/95 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-slate-950'>
+              {product.category}
+            </span>
+          </div>
+          <div>
+            <h3 className='text-xl font-semibold text-white'>{product.title}</h3>
+            <p className='mt-3 text-sm leading-6 text-slate-400'>{product.description}</p>
+          </div>
+        </Link>
 
-            <div className='flex justify-between'>
-            <h4 className='mt-2 text-xl font-bold text-yellow-500 '>${(product.price * Qty).toFixed(2)}</h4>
-
-              <div className='flex gap-x-1 items-center'>
-                <button className='bg-amber-200 text-amber-900 px-3 py-1 rounded-lg font-bold hover:scale-105 transition cursor-pointer' onClick={(e)=>{
-                  e.preventDefault(); 
-                
-                  if(Qty > 1){
-                    setQty(Qty - 1)
-                  }
-                  }}>-</button>
-            <h4 className='mt-2 text-xl font-bold text-yellow-500 '> {Qty}</h4>
-             <button className='bg-amber-200 text-amber-900 px-3 py-1 rounded-lg font-bold hover:scale-105 transition cursor-pointer' onClick={(e)=>{e.preventDefault();
-            if(Qty < product.stock){
-
-              setQty(Qty + 1)
-          }
-            }}
-              >+</button>
-            </div>
-            </div>
-            </Link>
-            <div className='flex justify-between mt-10 '>
-               <button className=' bg-amber-200 text-amber-900 px-5 py-2 rounded-lg font-bold hover:scale-105 transition cursor-pointer' onClick={paymentpage}>Buy</button>
-
-                <button
-                onClick={(e)=>{
-                  e.preventDefault();
-                  if(!itemincart){
-                      addtocart(product)
-
-                  }
-                  else{
-                     removefromcart(product.id)
-                  }
-                }}
-                 className='bg-pink-300  text-pink-900 px-5 py-2 rounded-lg font-bold hover:scale-105 transition cursor-pointer'>
-                  {itemincart ? `Remove `: 'Add to cart'}
-                </button>
-
-            </div>
+        <div className='mt-5 flex flex-wrap items-center gap-2 text-sm text-slate-300'>
+          <span className='rounded-full bg-slate-800 px-3 py-1 text-amber-300'>${product.price.toFixed(2)}</span>
+          <span className='rounded-full bg-slate-800 px-3 py-1'>{product.rating} ★</span>
+          <span className='rounded-full bg-emerald-500/15 px-3 py-1 text-emerald-300'>{product.stock} in stock</span>
         </div>
-      
+
+        <div className='mt-6 grid gap-3 sm:grid-cols-2'>
+          <button
+            type='button'
+            onClick={paymentpage}
+            className='rounded-full bg-amber-400 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-amber-300'>
+            Buy now
+          </button>
+          <button
+            type='button'
+            onClick={(e) => {
+              e.preventDefault()
+              if (!itemincart) {
+                addtocart(product)
+              } else {
+                removefromcart(product.id)
+              }
+            }}
+            className='rounded-full bg-slate-800 px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-700'>
+            {itemincart ? 'Remove' : 'Add to cart'}
+          </button>
+        </div>
       </div>
     </div>
   )
